@@ -675,8 +675,16 @@ def rule_based_llm_guidance(code, ml_result):
 
 def run_llm_analysis(code, similar_bugs, ml_result):
     """Full RAG + LLM pipeline matching the reference notebook format."""
-    api_key = os.environ.get("GROQ_API_KEY", "").strip()
-    model_name = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    _placeholder_keys = {"", "your_groq_api_key_here"}
+    _raw_key = (
+        st.secrets.get("GROQ_API_KEY", None)
+        or os.environ.get("GROQ_API_KEY", "")
+    ).strip()
+    api_key = "" if _raw_key.lower() in _placeholder_keys else _raw_key
+    model_name = (
+        st.secrets.get("GROQ_MODEL", None)
+        or os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+    ).strip()
     if not api_key:
         fb = rule_based_llm_guidance(code, ml_result)
         fb["bugs"] = []
@@ -822,8 +830,11 @@ with st.sidebar:
     for category in BUG_CATEGORIES:
         st.markdown(f"- `{category}`")
     st.markdown("---")
-    st.caption("Set `GROQ_API_KEY` env var to enable live LLM repair guidance.")
-    st.caption("Optionally set `GROQ_MODEL` to override the default model.")
+    st.caption(
+        "Add `GROQ_API_KEY` in `.streamlit/secrets.toml` locally, or under "
+        "**App settings → Secrets** on Streamlit Cloud."
+    )
+    st.caption("Optional: set `GROQ_MODEL` the same way (or use the `GROQ_MODEL` env var).")
 
 st.title("ML-Assisted Hardware Bug Detection")
 st.caption(
@@ -1050,8 +1061,12 @@ if analyze and len(code.strip()) >= 5:
             )
 
         with st.expander("How to enable the live LLM feature"):
+            st.markdown(
+                "**Streamlit Cloud:** App settings → Secrets — use the same TOML as "
+                "`.streamlit/secrets.toml.example`."
+            )
             st.code(
-                """# In your terminal before running Streamlit:
+                """# Local dev: create .streamlit/secrets.toml (never commit it), or:
 export GROQ_API_KEY="your_key_here"
 export GROQ_MODEL="llama-3.3-70b-versatile"
 streamlit run app.py""",

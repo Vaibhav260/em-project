@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+venv/
+env/
+ENV/
+
+# Streamlit secrets (NEVER commit)
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+
+# Large training/data artifacts (not needed by the deployed app)
+ml_pipeline_outputs/experiment_diff_context_dataset.csv
+ml_pipeline_outputs/task0_code_only_binary_dataset.csv
+ml_pipeline_outputs/matplotlib_cache/
+# Legacy path if the app lived under hj/
+hj/ml_pipeline_outputs/experiment_diff_context_dataset.csv
+hj/ml_pipeline_outputs/task0_code_only_binary_dataset.csv
+hj/ml_pipeline_outputs/matplotlib_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

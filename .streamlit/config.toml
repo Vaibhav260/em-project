@@ -1,0 +1,14 @@
+[server]
+headless = true
+# enableCORS=false conflicts with enableXsrfProtection=true; Streamlit overrides CORS.
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+backgroundColor      = "#0a0e13"
+secondaryBackgroundColor = "#111821"
+primaryColor         = "#59c3ff"
+textColor            = "#edf3fa"
